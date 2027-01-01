@@ -8,7 +8,7 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
-RUN npm run db:generate && npm run build
+RUN npm run db:generate && npm run build:protected
 
 FROM dependencies AS migrator
 COPY prisma ./prisma
